@@ -17,6 +17,24 @@ const leaders = [
     image: "/images/leadership/pastor.jpeg",
   },
   {
+    name: "PASTEUR ASSISTANTS",
+    role: { fr: "Les Pères Assistants", en: "The Assistant Pastors" },
+    bio: {
+      fr: "Pasteurs dévoués soutenant la vision et le ministère de l'Église.",
+      en: "Dedicated pastors supporting the vision and ministry of the Church.",
+    },
+    image: "/images/leadership/Pasteur_Assistant.jpeg",
+  },
+  {
+    name: "REPRESENTANT LEGAL",
+    role: { fr: "Le Représentant Légal", en: "The Legal Representative" },
+    bio: {
+      fr: "Représentant légal de l'Église, veillant à la conformité et à la gestion juridique.",
+      en: "Legal representative of the Church, ensuring compliance and legal management.",
+    },
+    image: "/images/leadership/REPRESENTANT LEGAL.jpeg",
+  },
+  {
     name: "LES SAGES",
     role: { fr: "Les Sages de l'Église", en: "The Elders of the Church" },
     bio: {
@@ -33,6 +51,15 @@ const leaders = [
       en: "Passion for souls and social action.",
     },
     image: "/images/leadership/EVANGELISTES.jpeg",
+  },
+  {
+    name: "DIACRES",
+    role: { fr: "Les diacres", en: "The Deacons of the Church" },
+    bio: {
+      fr: "Dévouement au service et à l'assistance dans l'Église.",
+      en: "Devotion to service and assistance in the Church.",
+    },
+    image: "/images/leadership/DIACRES.jpeg",
   },
   {
     name: "PROTOCOLES",
@@ -61,10 +88,58 @@ const leaders = [
     },
     image: "/images/leadership/SUNDAY SCHOOL.jpeg",
   },
+  {
+    name: "CHORAL 'True Worshippers'",
+    role: {
+      fr: "Groupe du Chœur 'True Worshippers'",
+      en: "The 'True Worshippers' Choir",
+    },
+    bio: {
+      fr: "Chanter et adorer le Seigneur avec passion.",
+      en: "Singing and worshipping the Lord with passion.",
+    },
+    image: "/images/leadership/CHORAL.jpeg",
+  },
+  {
+    name: "JEUNESSE",
+    role: { fr: "Groupe de la Jeunesse", en: "The Youth Team" },
+    bio: {
+      fr: "Inspiration et orientation pour la future génération.",
+      en: "Inspiration and guidance for the future generation.",
+    },
+    image: "/images/leadership/JEUNESSE.jpeg",
+  },
+  {
+    name: "PROTOCOLE ET SECURITE",
+    role: {
+      fr: "Groupe de Protocole et Sécurité",
+      en: "The Protocols and Security Team",
+    },
+    bio: {
+      fr: "Accueil, ordre et révérence dans la maison de Dieu.",
+      en: "Welcome, order, and reverence in God's house.",
+    },
+    image: "/images/leadership/PROTOCOLE ET SECURITE.jpeg",
+  },
+  {
+    name: "HYGIENNE",
+    role: { fr: "Groupe d'Hygiène", en: "The Hygiene Team" },
+    bio: {
+      fr: "Assurance de la propreté et de la santé dans la maison de Dieu.",
+      en: "Ensuring cleanliness and health in God's house.",
+    },
+    image: "/images/leadership/HYGIENNE.jpeg",
+  },
 ];
 
 export default function AboutPage() {
   const { lang, t } = useLanguage();
+
+  // Extract featured leaders (Pastor, Assistants, Legal Rep)
+  const pastor = leaders[0];
+  const assistants = leaders[1];
+  const legalRep = leaders[2];
+  const otherLeaders = leaders.slice(3);
 
   return (
     <main className="min-h-screen">
@@ -96,7 +171,7 @@ export default function AboutPage() {
             </h1>
             <p className="text-lg text-primary-foreground/80 leading-relaxed">
               {lang === "fr"
-                ? "Découvrez notre parcours, notre but et le cœur du  Spiritual Gravity Center Church."
+                ? "Découvrez notre parcours, notre but et le cœur du Spiritual Gravity Center Church."
                 : "Discover our journey, our purpose, and the heart behind Spiritual Gravity Center Church."}
             </p>
           </div>
@@ -172,25 +247,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      {/* <section className="py-20 lg:py-28 bg-secondary/50 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection animation="fade-up" className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground leading-tight mb-4">
-              {lang === "fr" ? "Notre Mission & Vision" : "Our Mission & Vision"}
-            </h2>
-            <p className="text-muted-foreground">
-              {lang === "fr"
-                ? "Les principes directeurs qui animent tout ce que nous faisons à la SGCC."
-                : "The guiding principles that drive everything we do at SGCC."
-              }
-            </p>
-          </AnimatedSection>
-
-          
-        </div>
-      </section> */}
-
       {/* Leadership Section */}
       <section className="py-20 lg:py-28 bg-background overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -213,29 +269,68 @@ export default function AboutPage() {
             </p>
           </AnimatedSection>
 
-          {/* Pastor Card - Featured at the top */}
+          {/* --- Pastor (large, centered) --- */}
           <AnimatedSection animation="fade-up" delay={0}>
-            <div className="max-w-2xl mx-auto mb-12">
-              <div className="relative h-80 overflow-hidden">
+            <div className="max-w-2xl mx-auto mb-10">
+              <div className="relative h-80 overflow-hidden rounded-2xl shadow-xl border border-border">
                 <Image
-                  src="/images/leadership/pastor.jpeg"
-                  alt="Révérend Pasteur Olivier IRAKOZE"
+                  src={pastor.image}
+                  alt={pastor.name}
                   fill
-                  className="object-contain transition-transform duration-700 hover:scale-105"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
               <div className="text-center mt-4">
                 <h3 className="font-serif font-semibold text-foreground text-2xl mb-1">
-                  Révérend Pasteur Olivier IRAKOZE
+                  {pastor.name}
                 </h3>
                 <p className="text-muted-foreground text-lg">
-                  {lang === "fr"
-                    ? "Pasteur Visionnaire et Responsable du SGCC"
-                    : "Visionary Pastor and Head of SGCC"}
+                  {pastor.bio[lang]}
                 </p>
               </div>
             </div>
           </AnimatedSection>
+
+          {/* --- Assistants & Legal Rep (two columns) --- */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-4xl mx-auto">
+            <AnimatedSection animation="fade-up" delay={100}>
+              <div className="flex flex-col items-center text-center">
+                <div className="relative w-full max-w-sm aspect-[3/4] overflow-hidden rounded-2xl shadow-lg border border-border">
+                  <Image
+                    src={assistants.image}
+                    alt={assistants.name}
+                    fill
+                    className="object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                </div>
+                <h3 className="font-serif font-semibold text-foreground text-xl mt-4 mb-1">
+                  {assistants.name}
+                </h3>
+                {/* <p className="text-muted-foreground text-sm">
+                  {assistants.bio[lang]}
+                </p> */}
+              </div>
+            </AnimatedSection>
+
+            <AnimatedSection animation="fade-up" delay={150}>
+              <div className="flex flex-col items-center text-center">
+                <div className="relative w-full max-w-sm aspect-[3/4] overflow-hidden rounded-2xl shadow-lg border border-border">
+                  <Image
+                    src={legalRep.image}
+                    alt={legalRep.name}
+                    fill
+                    className="object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                </div>
+                <h3 className="font-serif font-semibold text-foreground text-xl mt-4 mb-1">
+                  {legalRep.name}
+                </h3>
+                {/* <p className="text-muted-foreground text-sm">
+                  {legalRep.bio[lang]}
+                </p> */}
+              </div>
+            </AnimatedSection>
+          </div>
 
           {/* Section Title - bold, centered, prominent */}
           <div className="text-center my-8">
@@ -249,11 +344,11 @@ export default function AboutPage() {
 
           {/* Other Leaders Grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {leaders.slice(1).map((leader, index) => (
+            {otherLeaders.map((leader, index) => (
               <AnimatedSection
                 key={leader.name}
                 animation="fade-up"
-                delay={index * 100 + 100}
+                delay={index * 100 + 200}
               >
                 <div className="group rounded-2xl bg-card border border-border overflow-hidden hover:shadow-xl hover:border-primary/30 transition-all duration-500 hover:-translate-y-2">
                   <div className="relative h-48 overflow-hidden">
@@ -275,85 +370,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* History Timeline */}
-      {/* <section className="py-20 lg:py-28 bg-secondary/30 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection animation="fade-up" className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground leading-tight mb-4">
-              {lang === "fr" ? "Notre Parcours" : "Our Journey"}
-            </h2>
-            <p className="text-muted-foreground">
-              {lang === "fr"
-                ? "Les étapes clés de la croissance et du développement de la SGCC."
-                : "Key milestones in the growth and development of SGCC."
-              }
-            </p>
-          </AnimatedSection>
-
-          <div className="max-w-3xl mx-auto space-y-8">
-            {[
-              {
-                year: "2008",
-                title: lang === "fr" ? "Fondation de l'Église" : "Church Founded",
-                description: lang === "fr"
-                  ? "La SGCC a été établie à Bujumbura avec un petit groupe de croyants unis par une vision."
-                  : "SGCC was established in Bujumbura with a small group of believers united by a vision.",
-              },
-              {
-                year: "2012",
-                title: lang === "fr" ? "Ouverture de la première branche" : "First Branch Opened",
-                description: lang === "fr"
-                  ? "Extension de notre portée avec la première branche de l'église hors de Bujumbura."
-                  : "Expanded our reach with the first church branch outside Bujumbura.",
-              },
-              {
-                year: "2015",
-                title: lang === "fr" ? "Lancement des programmes sociaux" : "Social Programs Launched",
-                description: lang === "fr"
-                  ? "Début des initiatives de santé et d'éducation pour servir la communauté."
-                  : "Started healthcare and education initiatives to serve the community.",
-              },
-              {
-                year: "2020",
-                title: lang === "fr" ? "Ministère Numérique" : "Digital Ministry",
-                description: lang === "fr"
-                  ? "Lancement des services en ligne et de la diffusion médiatique pour atteindre un public mondial."
-                  : "Launched online services and media outreach to reach a global audience.",
-              },
-              {
-                year: "Present",
-                title: lang === "fr" ? "Impact Croissant" : "Growing Impact",
-                description: lang === "fr"
-                  ? "Poursuite de l'expansion de notre mission à travers le Burundi et au-delà."
-                  : "Continuing to expand our mission across Burundi and beyond.",
-              },
-            ].map((milestone, index) => (
-              <AnimatedSection key={milestone.year} animation="fade-up" delay={index * 100}>
-                <div className="flex gap-6 group">
-                  <div className="flex flex-col items-center">
-                    <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
-                      {milestone.year === "Present" ? (lang === "fr" ? "Auj" : "Pre") : milestone.year.slice(-2)}
-                    </div>
-                    {index < 4 && (
-                      <div className="w-0.5 h-full bg-gradient-to-b from-primary to-primary/20 mt-2" />
-                    )}
-                  </div>
-                  <div className="pb-8">
-                    <span className="text-sm text-accent font-medium">
-                      {milestone.year === "Present" ? (lang === "fr" ? "Présent" : "Present") : milestone.year}
-                    </span>
-                    <h3 className="font-serif text-xl font-semibold text-foreground mt-1 mb-2 group-hover:text-primary transition-colors">
-                      {milestone.title}
-                    </h3>
-                    <p className="text-muted-foreground">{milestone.description}</p>
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section> */}
 
       <Footer />
     </main>
