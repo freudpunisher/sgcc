@@ -17,7 +17,7 @@ const leaders = [
     image: "/images/leadership/pastor.jpeg",
   },
   {
-    name: "PASTEUR ASSISTANTS",
+    name: "PASTEUR ASSISTANT",
     role: { fr: "Les Pères Assistants", en: "The Assistant Pastors" },
     bio: {
       fr: "Pasteurs dévoués soutenant la vision et le ministère de l'Église.",
@@ -61,15 +61,7 @@ const leaders = [
     },
     image: "/images/leadership/DIACRES.jpeg",
   },
-  {
-    name: "PROTOCOLES",
-    role: { fr: "Groupe de Protocoles", en: "Protocols Team" },
-    bio: {
-      fr: "Accueil, ordre et révérence dans la maison de Dieu.",
-      en: "Welcome, order, and reverence in God's house.",
-    },
-    image: "/images/leadership/PROTOCOLE (2).jpeg",
-  },
+
   {
     name: "INTERCESSION",
     role: { fr: "Groupe d'Intercession", en: "Intercession Team" },
